@@ -27,12 +27,13 @@
       --brand-soft: rgba(79, 70, 229, 0.1);
 
       --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.45);
       --success-glow: rgba(16, 185, 129, 0.28);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.1);
 
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
       --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
 
       --radius-sm: 10px;
@@ -70,14 +71,9 @@
       padding: 16px;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb {
       background: rgba(148, 163, 184, 0.35);
       border-radius: 999px;
@@ -166,10 +162,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
-
+    .field { margin-bottom: 14px; }
     .field label {
       display: block;
       font-size: 0.8125rem;
@@ -187,7 +180,6 @@
       font-size: 1rem;
       color: var(--text-primary);
       outline: none;
-      transition: border-color var(--transition), box-shadow var(--transition);
     }
 
     .input-control:focus {
@@ -195,13 +187,8 @@
       box-shadow: 0 0 0 4px var(--brand-soft);
     }
 
-    .password-box {
-      position: relative;
-    }
-
-    .password-box .input-control {
-      padding-right: 46px;
-    }
+    .password-box { position: relative; }
+    .password-box .input-control { padding-right: 46px; }
 
     .eye-toggle {
       position: absolute;
@@ -248,17 +235,13 @@
       box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .feedback-banner {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
       font-size: 0.84rem;
-      line-height: 1.4;
       display: none;
     }
 
@@ -295,110 +278,53 @@
       flex-shrink: 0;
     }
 
-    .top-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .top-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .top-brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 36px; height: 36px; border-radius: 11px;
       background: rgba(255, 255, 255, 0.18);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      display: grid; place-items: center; flex-shrink: 0;
     }
+    .top-brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
 
-    .top-brand h1 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .user-pill {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 11px 4px 5px;
-      border-radius: 999px;
+      display: flex; align-items: center; gap: 7px;
+      padding: 4px 11px 4px 5px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
-      font-size: 0.84rem;
-      font-weight: 600;
-      max-width: 160px;
+      font-size: 0.84rem; font-weight: 600; max-width: 160px;
     }
-
-    .user-pill span:last-child {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .user-pill span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .btn-ghost {
       border: 1px solid rgba(255, 255, 255, 0.34);
       background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+      color: #fff; padding: 7px 12px; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
 
     .preview-ribbon {
-      background: #fffbeb;
-      color: #92400e;
+      background: #fffbeb; color: #92400e;
       border-bottom: 1px solid #fde68a;
-      padding: 6px 16px;
-      font-size: 0.78rem;
-      flex-shrink: 0;
+      padding: 6px 16px; font-size: 0.78rem; flex-shrink: 0;
     }
 
     .workspace-toolbar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background: var(--surface-solid);
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 16px; background: var(--surface-solid);
+      border-bottom: 1px solid var(--border); flex-shrink: 0;
     }
 
-    .search-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-    }
-
+    .search-wrap { position: relative; flex: 1; min-width: 0; }
     .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
+      position: absolute; left: 12px; top: 50%;
+      transform: translateY(-50%); color: var(--text-muted); pointer-events: none;
     }
-
     .search-input {
-      width: 100%;
-      padding: 10px 12px 10px 38px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      font-size: 0.95rem;
-      color: var(--text-primary);
-      outline: none;
+      width: 100%; padding: 10px 12px 10px 38px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--surface-subtle); font-size: 0.95rem;
+      color: var(--text-primary); outline: none;
     }
-
     .search-input:focus {
       background: var(--surface-solid);
       border-color: var(--brand-start);
@@ -406,507 +332,287 @@
     }
 
     .btn-invite {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: var(--brand-gradient);
-      color: #fff;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 14px; border-radius: var(--radius-sm); border: none;
+      background: var(--brand-gradient); color: #fff;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      white-space: nowrap; flex-shrink: 0;
     }
 
     .workspace-body {
-      position: relative;
-      flex: 1;
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      overflow: hidden;
-      min-height: 0;
+      position: relative; flex: 1;
+      display: grid; grid-template-columns: 340px 1fr;
+      overflow: hidden; min-height: 0;
     }
 
     /* Sidebar */
     .sidebar {
       border-right: 1px solid var(--border);
       background: var(--surface-solid);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      min-height: 0;
+      display: flex; flex-direction: column; overflow: hidden; min-height: 0;
     }
 
     .sidebar-caption {
-      padding: 12px 18px 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      flex-shrink: 0;
+      padding: 12px 18px 8px; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-muted); flex-shrink: 0;
     }
 
     .friends-scroll {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
       padding: 4px 10px 16px;
     }
 
     .friend-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      transition: background var(--transition);
-      margin-bottom: 4px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px; border-radius: var(--radius-md); cursor: pointer;
+      transition: all var(--transition); margin-bottom: 5px;
+      border: 1px solid transparent;
     }
 
-    .friend-card:active {
-      transform: scale(0.99);
-    }
-
-    .friend-card:hover {
-      background: #f1f5f9;
-    }
-
+    .friend-card:hover { background: #f1f5f9; }
     .friend-card.active {
       background: var(--brand-soft);
-      box-shadow: inset 0 0 0 1px rgba(79, 70, 229, 0.22);
+      border-color: rgba(79, 70, 229, 0.24);
     }
 
-    .friend-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
+    .friend-card.unread-card {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14);
     }
+
+    .friend-card.unread-card .friend-name {
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .unread-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--success);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .friend-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
 
     .avatar {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.92rem;
-      flex-shrink: 0;
+      position: relative; width: 44px; height: 44px; border-radius: 14px;
+      display: grid; place-items: center; color: #fff; font-weight: 700;
+      font-size: 0.92rem; flex-shrink: 0;
     }
-
-    .avatar.sm {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      font-size: 0.72rem;
-    }
+    .avatar.sm { width: 28px; height: 28px; border-radius: 9px; font-size: 0.72rem; }
 
     .online-ring {
-      position: absolute;
-      right: -2px;
-      bottom: -2px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--success);
-      border: 2px solid #fff;
+      position: absolute; right: -2px; bottom: -2px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--success); border: 2px solid #fff;
       box-shadow: 0 0 0 3px var(--success-glow);
     }
 
-    .friend-meta {
-      min-width: 0;
-    }
-
+    .friend-meta { min-width: 0; }
     .friend-name {
-      font-size: 0.94rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: flex; align-items: center;
+      font-size: 0.94rem; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
     .friend-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
+      font-size: 0.78rem; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
     }
 
     .icon-btn-danger {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      border: none; background: transparent; color: var(--text-muted);
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
     }
-
-    .icon-btn-danger:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
+    .icon-btn-danger:hover { background: var(--danger-soft); color: var(--danger); }
 
     /* Chat Panel */
     .chat-panel {
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      overflow: hidden;
-      min-height: 0;
+      overflow: hidden; min-height: 0;
     }
 
     .chat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 16px;
-      background: var(--surface-solid);
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 11px 16px; background: var(--surface-solid);
+      border-bottom: 1px solid var(--border); flex-shrink: 0;
     }
 
-    .chat-header-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .chat-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .chat-header-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .chat-title { font-size: 0.98rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .chat-presence {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 2px;
+      font-size: 0.76rem; color: var(--text-muted);
+      display: flex; align-items: center; gap: 6px; margin-top: 2px;
+      flex-wrap: wrap;
     }
+    .presence-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
+    .presence-dot.online { background: var(--success); box-shadow: 0 0 0 3px var(--success-glow); }
 
-    .presence-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #94a3b8;
-      flex-shrink: 0;
-    }
-
-    .presence-dot.online {
-      background: var(--success);
-      box-shadow: 0 0 0 3px var(--success-glow);
+    .header-typing {
+      color: var(--brand-start);
+      font-weight: 700;
+      margin-left: 2px;
     }
 
     .btn-back {
-      display: none;
-      align-items: center;
-      gap: 5px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-subtle);
-      color: var(--text-primary);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
+      display: none; align-items: center; gap: 5px;
+      border: 1px solid var(--border-strong); background: var(--surface-subtle);
+      color: var(--text-primary); padding: 8px 12px; border-radius: 10px;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; flex-shrink: 0;
     }
 
     .messages-scroll {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-height: 0;
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 0;
     }
 
-    .empty-state {
-      margin: auto;
-      text-align: center;
-      max-width: 320px;
-      color: var(--text-muted);
-      padding: 24px;
-    }
+    .empty-state { margin: auto; text-align: center; max-width: 320px; color: var(--text-muted); padding: 24px; }
 
     .msg-group {
-      display: flex;
-      flex-direction: column;
-      max-width: 82%;
+      display: flex; flex-direction: column; max-width: 82%;
       animation: msgPop 180ms var(--transition);
     }
-
-    @keyframes msgPop {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes msgPop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .msg-group.me { align-self: flex-end; align-items: flex-end; }
     .msg-group.them { align-self: flex-start; align-items: flex-start; }
 
     .msg-bubble {
-      padding: 11px 15px;
-      border-radius: 18px;
-      font-size: 0.94rem;
-      line-height: 1.48;
-      word-break: break-word;
+      padding: 11px 15px; border-radius: 18px;
+      font-size: 0.94rem; line-height: 1.48; word-break: break-word;
       box-shadow: var(--shadow-sm);
     }
-
     .msg-group.me .msg-bubble {
-      background: var(--brand-gradient);
-      color: #fff;
-      border-bottom-right-radius: 5px;
+      background: var(--brand-gradient); color: #fff; border-bottom-right-radius: 5px;
     }
-
     .msg-group.them .msg-bubble {
-      background: var(--surface-solid);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 5px;
+      background: var(--surface-solid); color: var(--text-primary);
+      border: 1px solid var(--border); border-bottom-left-radius: 5px;
     }
 
     .msg-footer {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      padding: 0 4px;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      margin-top: 4px; font-size: 0.72rem; color: var(--text-muted); padding: 0 4px;
     }
+
+    .tick-status {
+      display: inline-flex; align-items: center; gap: 2px;
+      font-weight: 700; font-size: 0.75rem; color: #94a3b8;
+    }
+    .tick-status.seen { color: #0284c7; }
 
     .msg-action-btn {
-      border: none;
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--text-secondary);
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 3px 8px;
-      border-radius: 6px;
+      border: none; background: rgba(148, 163, 184, 0.14);
+      color: var(--text-secondary); font-size: 0.71rem; font-weight: 600;
+      cursor: pointer; padding: 2px 7px; border-radius: 6px;
     }
+    .msg-action-btn.delete { color: var(--danger); background: var(--danger-soft); }
 
-    .msg-action-btn.delete {
-      color: var(--danger);
-      background: var(--danger-soft);
+    .typing-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 0 16px 8px; flex-shrink: 0;
+    }
+    .typing-bubble {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 999px;
+      font-size: 0.78rem; color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+    .typing-dots span {
+      display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--brand-start); margin: 0 1px;
+      animation: bounceDot 1.2s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-4px); opacity: 1; }
     }
 
     .composer {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: flex; align-items: center; gap: 8px;
       padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      background: var(--surface-solid);
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
+      background: var(--surface-solid); border-top: 1px solid var(--border); flex-shrink: 0;
     }
-
     .composer input {
-      flex: 1;
-      min-width: 0;
-      padding: 12px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-subtle);
-      font-size: 1rem;
-      outline: none;
+      flex: 1; min-width: 0; padding: 12px 16px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--surface-subtle);
+      font-size: 1rem; outline: none;
     }
-
     .composer input:focus {
-      background: var(--surface-solid);
-      border-color: var(--brand-start);
+      background: var(--surface-solid); border-color: var(--brand-start);
       box-shadow: 0 0 0 3px var(--brand-soft);
     }
 
     .btn-send {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      border: none;
-      background: var(--brand-gradient);
-      color: #fff;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 18px; border-radius: 999px; border: none;
+      background: var(--brand-gradient); color: #fff;
+      font-size: 0.92rem; font-weight: 600; cursor: pointer; flex-shrink: 0;
     }
 
     /* MODALS */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      backdrop-filter: blur(4px);
-      display: grid;
-      place-items: center;
-      z-index: 200;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px); display: grid; place-items: center;
+      z-index: 200; padding: 16px;
     }
-
     .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-lg);
-      animation: fadeUp 180ms var(--transition);
+      width: 100%; max-width: 400px; background: var(--surface-solid);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 22px; box-shadow: var(--shadow-lg); animation: fadeUp 180ms var(--transition);
     }
-
     .modal-card h2 { font-size: 1.12rem; font-weight: 700; margin-bottom: 6px; }
     .modal-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
     .btn-cancel {
-      padding: 10px 15px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
-      color: var(--text-secondary);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
+      padding: 10px 15px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface-solid);
+      color: var(--text-secondary); font-weight: 600; font-size: 0.88rem; cursor: pointer;
     }
-
     .btn-confirm {
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: var(--brand-gradient);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
+      padding: 10px 18px; border-radius: var(--radius-sm); border: none;
+      background: var(--brand-gradient); color: #fff; font-weight: 600;
+      font-size: 0.88rem; cursor: pointer;
     }
 
-    /* =========================================================================
-       MOBILE UI / UX OPTIMIZATIONS
-       ========================================================================= */
     @media (max-width: 820px) {
-      body {
-        padding: 0;
-        background: var(--surface-solid);
-      }
-
+      body { padding: 0; background: var(--surface-solid); }
       .auth-shell {
-        max-width: 100%;
-        height: 100dvh;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
-        padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+        max-width: 100%; height: 100dvh; border-radius: 0; border: none;
+        box-shadow: none; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+        display: flex; flex-direction: column; justify-content: center;
       }
-
-      .app-shell {
-        height: 100dvh;
-        max-width: 100%;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
-      }
-
-      .top-header {
-        padding: 10px 14px;
-      }
-
-      .top-brand h1 {
-        font-size: 1.08rem;
-      }
-
-      .user-pill {
-        max-width: 112px;
-        font-size: 0.78rem;
-        padding: 3px 9px 3px 4px;
-      }
-
-      .btn-ghost {
-        padding: 6px 10px;
-        font-size: 0.78rem;
-      }
-
-      .workspace-toolbar {
-        padding: 10px 12px;
-        gap: 8px;
-      }
-
-      .btn-invite {
-        padding: 10px 12px;
-        font-size: 0.82rem;
-      }
-
-      .btn-invite span {
-        display: none;
-      }
-
-      .workspace-body {
-        display: block;
-      }
-
-      .sidebar,
-      .chat-panel {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
+      .app-shell { height: 100dvh; max-width: 100%; border-radius: 0; border: none; box-shadow: none; }
+      .top-header { padding: 10px 14px; }
+      .top-brand h1 { font-size: 1.08rem; }
+      .user-pill { max-width: 112px; font-size: 0.78rem; padding: 3px 9px 3px 4px; }
+      .btn-ghost { padding: 6px 10px; font-size: 0.78rem; }
+      .workspace-toolbar { padding: 10px 12px; gap: 8px; }
+      .btn-invite { padding: 10px 12px; font-size: 0.82rem; }
+      .btn-invite span { display: none; }
+      .workspace-body { display: block; }
+      .sidebar, .chat-panel {
+        position: absolute; inset: 0; width: 100%; height: 100%;
         transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease;
       }
-
-      .sidebar.mobile-hidden {
-        transform: translateX(-28%);
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      .chat-panel.mobile-hidden {
-        transform: translateX(100%);
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      .btn-back {
-        display: inline-flex;
-      }
-
-      .msg-group {
-        max-width: 86%;
-      }
+      .sidebar.mobile-hidden { transform: translateX(-28%); opacity: 0; pointer-events: none; }
+      .chat-panel.mobile-hidden { transform: translateX(100%); opacity: 0; pointer-events: none; }
+      .btn-back { display: inline-flex; }
+      .msg-group { max-width: 86%; }
     }
   </style>
 </head>
@@ -1040,6 +746,7 @@
               <div class="chat-presence">
                 <span id="activePresenceDot" class="presence-dot"></span>
                 <span id="activeFriendStatus">Offline</span>
+                <span id="headerTypingLabel" class="header-typing hidden">· typing...</span>
               </div>
             </div>
           </div>
@@ -1049,6 +756,13 @@
           <div class="empty-state">
             <p><strong>No conversation selected</strong></p>
             <p style="font-size:0.84rem; margin-top:4px;">Tap a friend from the list or invite a registered phone number.</p>
+          </div>
+        </div>
+
+        <div id="typingIndicator" class="typing-row hidden" aria-live="polite">
+          <div class="typing-bubble">
+            <span id="typingText">Typing</span>
+            <span class="typing-dots"><span></span><span></span><span></span></span>
           </div>
         </div>
 
@@ -1173,10 +887,30 @@
       }[m]));
     }
 
+    function formatLocalTime12h(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      let hours = d.getHours();
+      const minutes = String(d.getMinutes()).padStart(2, '0');
+      const period = hours >= 12 ? 'pm' : 'am';
+      hours = hours % 12;
+      if (hours === 0) hours = 12;
+      const hh = String(hours).padStart(2, '0');
+      return `${hh}:${minutes}${period}`;
+    }
+
+    function formatDateTime12h(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      const dateStr = d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+      return `${dateStr} · ${formatLocalTime12h(ts)}`;
+    }
+
     function formatLastSeen(ts) {
       if (!ts) return 'Offline';
       const d = new Date(ts);
-      return `Last seen ${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+      const dateStr = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+      return `Last seen ${dateStr} ${formatLocalTime12h(ts)}`;
     }
 
     const authScreen = document.getElementById('authScreen');
@@ -1200,8 +934,11 @@
     const activeFriendNameEl = document.getElementById('activeFriendName');
     const activePresenceDot = document.getElementById('activePresenceDot');
     const activeFriendStatusEl = document.getElementById('activeFriendStatus');
+    const headerTypingLabel = document.getElementById('headerTypingLabel');
     const mobileBackBtn = document.getElementById('mobileBackBtn');
     const messagesBox = document.getElementById('messagesBox');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const typingText = document.getElementById('typingText');
     const messageForm = document.getElementById('messageForm');
     const messageInput = document.getElementById('messageInput');
 
@@ -1220,14 +957,19 @@
     let currentUser = null;
     let isDemoMode = false;
     let friendsCache = {};
+    let unreadCounts = {};
+    let friendListeners = {};
     let activeFriendUid = null;
+    let activeFriendIsTyping = false;
     let activeStatusRef = null;
     let activeMessagesRef = null;
+    let activeTypingRef = null;
+    let typingTimeout = null;
     let editingMsgId = null;
 
     const demoMessages = {
       demo_alex: [
-        { id: 'm1', sender: 'demo_alex', text: 'Hey! Mobile view is super smooth now.', timestamp: Date.now() - 180000, edited: false }
+        { id: 'm1', sender: 'demo_alex', text: 'Hey! Check the new 12h time & read ticks.', timestamp: Date.now() - 180000, edited: false, seen: true }
       ]
     };
 
@@ -1261,7 +1003,7 @@
       const password = document.getElementById('signupPassword').value;
       const confirm = document.getElementById('signupConfirm').value;
 
-      if (name.length < 2) return showFeedback(authFeedback, 'Please enter your full name.');
+      if (name.length < 1) return showFeedback(authFeedback, 'Please enter your full name.');
       if (phone.length < 7 || phone.length > 15) return showFeedback(authFeedback, 'Valid phone number required (7–15 digits).');
       if (password.length < 6) return showFeedback(authFeedback, 'Password must be at least 6 characters.');
       if (password !== confirm) return showFeedback(authFeedback, 'Passwords do not match.');
@@ -1317,6 +1059,7 @@
         demo_alex: { name: 'Alex Morgan', phone: '01711112222', status: 'online', lastSeen: Date.now() },
         demo_sara: { name: 'Sara Lin', phone: '01833334444', status: 'offline', lastSeen: Date.now() - 3600000 }
       };
+      unreadCounts = { demo_alex: 1 };
       demoRibbon.classList.remove('hidden');
       enterWorkspace(name);
       renderFriends();
@@ -1332,12 +1075,10 @@
     }
 
     logoutBtn.addEventListener('click', async () => {
+      await clearMyTyping();
       if (isDemoMode) {
-        isDemoMode = false;
-        currentUser = null;
-        activeFriendUid = null;
-        appScreen.classList.add('hidden');
-        authScreen.classList.remove('hidden');
+        isDemoMode = false; currentUser = null; activeFriendUid = null;
+        appScreen.classList.add('hidden'); authScreen.classList.remove('hidden');
         return;
       }
       if (currentUser) {
@@ -1361,10 +1102,8 @@
         enterWorkspace(name);
         subscribeFriends();
       } else {
-        currentUser = null;
-        activeFriendUid = null;
-        appScreen.classList.add('hidden');
-        authScreen.classList.remove('hidden');
+        currentUser = null; activeFriendUid = null;
+        appScreen.classList.add('hidden'); authScreen.classList.remove('hidden');
       }
     });
 
@@ -1372,12 +1111,36 @@
       const friendsRef = ref(db, `friends/${currentUser.uid}`);
       onValue(friendsRef, async (snapshot) => {
         friendsCache = {};
+        Object.values(friendListeners).forEach(r => off(r));
+        friendListeners = {};
+
         if (!snapshot.exists()) return renderFriends();
         const ids = Object.keys(snapshot.val());
         await Promise.all(ids.map(async (fid) => {
           const uSnap = await get(ref(db, `users/${fid}`));
           if (uSnap.exists()) friendsCache[fid] = uSnap.val();
+          watchUnreadForFriend(fid);
         }));
+        renderFriends();
+      });
+    }
+
+    function watchUnreadForFriend(fid) {
+      const chatId = getChatId(currentUser.uid, fid);
+      const mRef = ref(db, `messages/${chatId}`);
+      friendListeners[fid] = mRef;
+      onValue(mRef, (snap) => {
+        if (!snap.exists()) {
+          unreadCounts[fid] = 0;
+          renderFriends();
+          return;
+        }
+        let count = 0;
+        snap.forEach((child) => {
+          const m = child.val();
+          if (m.sender === fid && !m.seen) count++;
+        });
+        unreadCounts[fid] = activeFriendUid === fid ? 0 : count;
         renderFriends();
       });
     }
@@ -1396,16 +1159,20 @@
 
       entries.forEach(([fid, data]) => {
         const isOnline = data.status === 'online';
+        const unread = unreadCounts[fid] || 0;
         const card = document.createElement('div');
-        card.className = `friend-card ${activeFriendUid === fid ? 'active' : ''}`;
+        card.className = `friend-card ${activeFriendUid === fid ? 'active' : ''} ${unread > 0 ? 'unread-card' : ''}`;
         card.innerHTML = `
           <div class="friend-left">
             <div class="avatar" style="background:${getAvatarGradient(fid)}">
               ${escapeHtml(getInitials(data.name))}
-              ${isOnline ? '<span class="online-ring"></span>' : ''}
+              ${isOnline ? '<span class="online-ring" aria-label="Online"></span>' : ''}
             </div>
             <div class="friend-meta">
-              <div class="friend-name">${escapeHtml(data.name)}</div>
+              <div class="friend-name">
+                <span>${escapeHtml(data.name)}</span>
+                ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}
+              </div>
               <div class="friend-sub">${escapeHtml(data.phone)} · ${isOnline ? 'Online' : 'Offline'}</div>
             </div>
           </div>
@@ -1429,8 +1196,10 @@
           }
           if (activeFriendUid === fid) {
             activeFriendUid = null;
+            activeFriendIsTyping = false;
             chatHeader.classList.add('hidden');
             messageForm.classList.add('hidden');
+            typingIndicator.classList.add('hidden');
             sidebarEl.classList.remove('mobile-hidden');
             chatPanelEl.classList.add('mobile-hidden');
           }
@@ -1449,7 +1218,6 @@
       inviteModal.classList.remove('hidden');
       invitePhoneInput.focus();
     });
-
     closeInviteBtn.addEventListener('click', () => inviteModal.classList.add('hidden'));
 
     submitInviteBtn.addEventListener('click', async () => {
@@ -1475,19 +1243,41 @@
       inviteModal.classList.add('hidden');
     });
 
-    mobileBackBtn.addEventListener('click', () => {
+    mobileBackBtn.addEventListener('click', async () => {
+      await clearMyTyping();
       sidebarEl.classList.remove('mobile-hidden');
       chatPanelEl.classList.add('mobile-hidden');
     });
 
+    async function clearMyTyping() {
+      clearTimeout(typingTimeout);
+      if (!currentUser || !activeFriendUid || isDemoMode) return;
+      const chatId = getChatId(currentUser.uid, activeFriendUid);
+      await set(ref(db, `typing/${chatId}/${currentUser.uid}`), false).catch(() => {});
+    }
+
+    messageInput.addEventListener('input', async () => {
+      if (!currentUser || !activeFriendUid || isDemoMode) return;
+      const chatId = getChatId(currentUser.uid, activeFriendUid);
+      const tRef = ref(db, `typing/${chatId}/${currentUser.uid}`);
+      await set(tRef, true).catch(() => {});
+      onDisconnect(tRef).set(false);
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => set(tRef, false).catch(() => {}), 1800);
+    });
+
     function openChat(fid, data) {
       activeFriendUid = fid;
+      activeFriendIsTyping = false;
+      unreadCounts[fid] = 0;
       renderFriends();
 
       sidebarEl.classList.add('mobile-hidden');
       chatPanelEl.classList.remove('mobile-hidden');
       chatHeader.classList.remove('hidden');
       messageForm.classList.remove('hidden');
+      typingIndicator.classList.add('hidden');
+      headerTypingLabel.classList.add('hidden');
 
       activeFriendNameEl.textContent = data.name;
       activeFriendAvatarEl.textContent = getInitials(data.name);
@@ -1496,9 +1286,12 @@
 
       if (activeStatusRef) off(activeStatusRef);
       if (activeMessagesRef) off(activeMessagesRef);
+      if (activeTypingRef) off(activeTypingRef);
 
       if (isDemoMode) {
-        renderMessagesList(demoMessages[fid] || []);
+        const list = demoMessages[fid] || [];
+        list.forEach(m => { if (m.sender === fid) m.seen = true; });
+        renderMessagesList(list);
         return;
       }
 
@@ -1512,11 +1305,31 @@
       });
 
       const chatId = getChatId(currentUser.uid, fid);
+
+      activeTypingRef = ref(db, `typing/${chatId}/${fid}`);
+      onValue(activeTypingRef, (snap) => {
+        activeFriendIsTyping = Boolean(snap.val());
+        headerTypingLabel.classList.toggle('hidden', !activeFriendIsTyping);
+        typingText.textContent = `${data.name} is typing`;
+        typingIndicator.classList.toggle('hidden', !activeFriendIsTyping);
+      });
+
       activeMessagesRef = ref(db, `messages/${chatId}`);
-      onValue(activeMessagesRef, (snap) => {
-        const list = snap.exists()
-          ? Object.entries(snap.val()).map(([id, val]) => ({ id, ...val }))
-          : [];
+      onValue(activeMessagesRef, async (snap) => {
+        const list = [];
+        const updates = {};
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            list.push({ id: child.key, ...val });
+            if (val.sender === fid && !val.seen) {
+              updates[`${child.key}/seen`] = true;
+            }
+          });
+        }
+        if (Object.keys(updates).length) {
+          await update(ref(db, `messages/${chatId}`), updates).catch(() => {});
+        }
         renderMessagesList(list);
       });
     }
@@ -1525,6 +1338,7 @@
       const isOnline = data.status === 'online';
       activePresenceDot.classList.toggle('online', isOnline);
       activeFriendStatusEl.textContent = isOnline ? 'Online' : formatLastSeen(data.lastSeen);
+      headerTypingLabel.classList.toggle('hidden', !activeFriendIsTyping);
     }
 
     function renderMessagesList(messages) {
@@ -1539,14 +1353,16 @@
         const group = document.createElement('div');
         group.className = `msg-group ${isMe ? 'me' : 'them'}`;
 
-        const timeLabel = msg.timestamp
-          ? new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        const dateTimeLabel = formatDateTime12h(msg.timestamp);
+        const tickHtml = isMe
+          ? `<span class="tick-status ${msg.seen ? 'seen' : ''}" title="${msg.seen ? 'Seen' : 'Sent'}">${msg.seen ? '✓✓' : '✓'}</span>`
           : '';
 
         group.innerHTML = `
           <div class="msg-bubble">${escapeHtml(msg.text)}</div>
           <div class="msg-footer">
-            <span>${timeLabel}${msg.edited ? ' · edited' : ''}</span>
+            <span>${dateTimeLabel}${msg.edited ? ' · edited' : ''}</span>
+            ${tickHtml}
             ${isMe ? `
               <button class="msg-action-btn edit-btn" type="button">Edit</button>
               <button class="msg-action-btn delete del-btn" type="button">Delete</button>
@@ -1585,6 +1401,7 @@
       const text = messageInput.value.trim();
       if (!text) return;
       messageInput.value = '';
+      await clearMyTyping();
 
       if (isDemoMode) {
         demoMessages[activeFriendUid] = demoMessages[activeFriendUid] || [];
@@ -1593,7 +1410,8 @@
           sender: currentUser.uid,
           text,
           timestamp: Date.now(),
-          edited: false
+          edited: false,
+          seen: false
         });
         renderMessagesList(demoMessages[activeFriendUid]);
         return;
@@ -1601,7 +1419,13 @@
 
       const chatId = getChatId(currentUser.uid, activeFriendUid);
       const newRef = push(ref(db, `messages/${chatId}`));
-      await set(newRef, { sender: currentUser.uid, text, timestamp: Date.now(), edited: false });
+      await set(newRef, {
+        sender: currentUser.uid,
+        text,
+        timestamp: Date.now(),
+        edited: false,
+        seen: false
+      });
     });
 
     closeEditBtn.addEventListener('click', () => {
