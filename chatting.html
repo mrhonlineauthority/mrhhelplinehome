@@ -7,6 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- QR Code Generator Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- QR Code Camera Scanner Library -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
       --bg-mesh-1: #eef2ff;
@@ -252,6 +256,13 @@
       border: 1px solid rgba(239, 68, 68, 0.25);
     }
 
+    .feedback-banner.success {
+      display: block;
+      background: var(--success-soft);
+      color: #065f46;
+      border: 1px solid var(--success-border);
+    }
+
     /* WORKSPACE */
     .app-shell {
       width: 100%;
@@ -289,9 +300,17 @@
     .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .user-pill {
       display: flex; align-items: center; gap: 7px;
-      padding: 4px 11px 4px 5px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      font-size: 0.84rem; font-weight: 600; max-width: 160px;
+      padding: 4px 12px 4px 5px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 0.84rem; font-weight: 600; max-width: 170px;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .user-pill:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
     }
     .user-pill span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -409,7 +428,9 @@
       display: grid; place-items: center; color: #fff; font-weight: 700;
       font-size: 0.92rem; flex-shrink: 0;
     }
+    .avatar svg { width: 58%; height: 58%; display: block; }
     .avatar.sm { width: 28px; height: 28px; border-radius: 9px; font-size: 0.72rem; }
+    .avatar.lg { width: 72px; height: 72px; border-radius: 22px; font-size: 1.5rem; box-shadow: 0 12px 24px rgba(79, 70, 229, 0.25); }
 
     .online-ring {
       position: absolute; right: -2px; bottom: -2px;
@@ -566,12 +587,12 @@
 
     /* MODALS */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
-      backdrop-filter: blur(4px); display: grid; place-items: center;
-      z-index: 200; padding: 16px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(5px); display: grid; place-items: center;
+      z-index: 200; padding: 16px; overflow-y: auto;
     }
     .modal-card {
-      width: 100%; max-width: 400px; background: var(--surface-solid);
+      width: 100%; max-width: 410px; background: var(--surface-solid);
       border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 22px; box-shadow: var(--shadow-lg); animation: fadeUp 180ms var(--transition);
     }
@@ -589,6 +610,217 @@
       font-size: 0.88rem; cursor: pointer;
     }
 
+    /* PROFILE MODAL SPECIFIC STYLES */
+    .profile-card {
+      max-width: 440px;
+      padding: 0;
+      overflow: hidden;
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+
+    .profile-banner {
+      background: var(--brand-gradient);
+      padding: 18px 22px 44px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .profile-banner-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .btn-close-light {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .profile-body {
+      padding: 0 22px 22px;
+      text-align: center;
+    }
+
+    .profile-avatar-wrap {
+      margin-top: -36px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .profile-name-display {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .profile-phone-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .btn-copy-pill {
+      border: none;
+      background: var(--brand-soft);
+      color: var(--brand-start);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* SVG AVATAR PICKER */
+    .avatar-picker-section {
+      margin-top: 16px;
+      text-align: left;
+    }
+    .avatar-picker-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .avatar-option {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: #fff;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .avatar-option svg { width: 56%; height: 56%; }
+    .avatar-option:hover { transform: scale(1.06); }
+    .avatar-option.selected {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px var(--brand-soft);
+      transform: scale(1.04);
+    }
+
+    .qr-section {
+      margin: 16px 0 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .qr-box {
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 160px;
+      min-height: 160px;
+    }
+
+    .qr-box img, .qr-box canvas {
+      display: block;
+      border-radius: 6px;
+    }
+
+    .qr-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .profile-edit-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .profile-edit-row .input-control {
+      padding: 9px 12px;
+      font-size: 0.9rem;
+    }
+
+    .btn-download-qr {
+      margin-top: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* QR SCANNER IN INVITE MODAL */
+    .invite-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-scan-qr {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brand-start);
+      background: var(--brand-soft);
+      color: var(--brand-start);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .scanner-box {
+      margin-top: 12px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid var(--brand-start);
+      background: #0f172a;
+    }
+    #qrReader {
+      width: 100%;
+    }
+    #qrReader video {
+      border-radius: 10px;
+    }
+
     @media (max-width: 820px) {
       body { padding: 0; background: var(--surface-solid); }
       .auth-shell {
@@ -599,7 +831,7 @@
       .app-shell { height: 100dvh; max-width: 100%; border-radius: 0; border: none; box-shadow: none; }
       .top-header { padding: 10px 14px; }
       .top-brand h1 { font-size: 1.08rem; }
-      .user-pill { max-width: 112px; font-size: 0.78rem; padding: 3px 9px 3px 4px; }
+      .user-pill { max-width: 122px; font-size: 0.78rem; padding: 3px 9px 3px 4px; }
       .btn-ghost { padding: 6px 10px; font-size: 0.78rem; }
       .workspace-toolbar { padding: 10px 12px; gap: 8px; }
       .btn-invite { padding: 10px 12px; font-size: 0.82rem; }
@@ -698,10 +930,10 @@
       </div>
 
       <div class="top-actions">
-        <div class="user-pill">
+        <button id="openProfileBtn" class="user-pill" type="button" title="View Profile & QR Code">
           <span id="currentUserAvatar" class="avatar sm" style="background: linear-gradient(135deg,#0ea5e9,#6366f1);">U</span>
           <span id="currentUserName">User</span>
-        </div>
+        </button>
         <button id="logoutBtn" class="btn-ghost" type="button">Logout</button>
       </div>
     </header>
@@ -774,14 +1006,74 @@
     </div>
   </section>
 
-  <!-- INVITE MODAL -->
+  <!-- PROFILE & QR MODAL -->
+  <div id="profileModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="My Profile">
+    <div class="modal-card profile-card">
+      <div class="profile-banner">
+        <div class="profile-banner-title">My Profile</div>
+        <button id="closeProfileBtn" class="btn-close-light" type="button" aria-label="Close Profile">×</button>
+      </div>
+      <div class="profile-body">
+        <div class="profile-avatar-wrap">
+          <div id="profileAvatar" class="avatar lg" style="background: linear-gradient(135deg,#4f46e5,#0ea5e9);">
+            <span class="online-ring" style="width:16px; height:16px;"></span>
+          </div>
+        </div>
+        <div id="profileNameDisplay" class="profile-name-display">User Name</div>
+        <div class="profile-phone-row">
+          <span id="profilePhoneDisplay">01700000000</span>
+          <button id="copyPhoneBtn" class="btn-copy-pill" type="button">Copy</button>
+        </div>
+
+        <!-- SVG AVATAR SELECTOR -->
+        <div class="avatar-picker-section">
+          <div class="avatar-picker-label">Choose Profile Icon</div>
+          <div id="avatarGrid" class="avatar-grid"></div>
+        </div>
+
+        <!-- QR SECTION -->
+        <div class="qr-section">
+          <div id="qrCodeContainer" class="qr-box" aria-label="Phone Number QR Code"></div>
+          <p class="qr-caption">Scan this QR code to invite me directly</p>
+          <button id="downloadQrBtn" class="btn-download-qr" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download QR
+          </button>
+        </div>
+
+        <div class="profile-edit-row">
+          <input id="editProfileNameInput" class="input-control" type="text" placeholder="Update display name" />
+          <button id="saveProfileNameBtn" class="btn-confirm" type="button" style="white-space:nowrap;">Update</button>
+        </div>
+        <div id="profileFeedback" class="feedback-banner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVITE MODAL WITH CAMERA QR SCANNER -->
   <div id="inviteModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <h2>Invite Friend</h2>
-      <p>Enter the registered phone number of your friend.</p>
+      <p>Enter phone number or scan your friend's QR code with camera.</p>
       <div class="field" style="margin-bottom:8px;">
         <label for="invitePhoneInput">Registered Phone No</label>
-        <input id="invitePhoneInput" class="input-control" type="tel" placeholder="e.g. 01800000000" />
+        <div class="invite-input-row">
+          <input id="invitePhoneInput" class="input-control" type="tel" placeholder="e.g. 01800000000" />
+          <button id="toggleScannerBtn" class="btn-scan-qr" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span id="scanBtnLabel">Scan QR</span>
+          </button>
+        </div>
+      </div>
+      <div id="scannerContainer" class="scanner-box hidden">
+        <div id="qrReader"></div>
       </div>
       <div id="inviteFeedback" class="feedback-banner"></div>
       <div class="modal-actions">
@@ -846,6 +1138,56 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    /* 8 PROFESSIONAL SVG PROFILE AVATARS */
+    const PROFILE_AVATARS = {
+      user: {
+        bg: 'linear-gradient(135deg, #4f46e5, #0ea5e9)',
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`
+      },
+      crown: {
+        bg: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>`
+      },
+      rocket: {
+        bg: 'linear-gradient(135deg, #ec4899, #8b5cf6)',
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>`
+      },
+      star: {
+        bg: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+      },
+      shield: {
+        bg: 'linear-gradient(135deg, #10b981, #059669)',
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
+      },
+      code: {
+        bg: 'linear-gradient(135deg, #334155, #0f172a)',
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
+      },
+      heart: {
+        bg: 'linear-gradient(135deg, #f43f5e, #fb7185)',
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
+      },
+      bolt: {
+        bg: 'linear-gradient(135deg, #6366f1, #a855f7)',
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
+      }
+    };
+
+    function getAvatarInner(avatarKey, name = 'U') {
+      if (avatarKey && PROFILE_AVATARS[avatarKey]) {
+        return PROFILE_AVATARS[avatarKey].svg;
+      }
+      return escapeHtml(getInitials(name));
+    }
+
+    function getAvatarBg(avatarKey, seed = '') {
+      if (avatarKey && PROFILE_AVATARS[avatarKey]) {
+        return PROFILE_AVATARS[avatarKey].bg;
+      }
+      return getAvatarGradient(seed);
+    }
+
     const EYE_OPEN = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
     const EYE_CLOSED = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
 
@@ -895,22 +1237,19 @@
       const period = hours >= 12 ? 'pm' : 'am';
       hours = hours % 12;
       if (hours === 0) hours = 12;
-      const hh = String(hours).padStart(2, '0');
-      return `${hh}:${minutes}${period}`;
+      return `${String(hours).padStart(2, '0')}:${minutes}${period}`;
     }
 
     function formatDateTime12h(ts) {
       if (!ts) return '';
       const d = new Date(ts);
-      const dateStr = d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
-      return `${dateStr} · ${formatLocalTime12h(ts)}`;
+      return `${d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })} · ${formatLocalTime12h(ts)}`;
     }
 
     function formatLastSeen(ts) {
       if (!ts) return 'Offline';
       const d = new Date(ts);
-      const dateStr = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
-      return `Last seen ${dateStr} ${formatLocalTime12h(ts)}`;
+      return `Last seen ${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${formatLocalTime12h(ts)}`;
     }
 
     const authScreen = document.getElementById('authScreen');
@@ -921,6 +1260,20 @@
     const loginForm = document.getElementById('loginForm');
     const signupForm = document.getElementById('signupForm');
     const authFeedback = document.getElementById('authFeedback');
+
+    const openProfileBtn = document.getElementById('openProfileBtn');
+    const profileModal = document.getElementById('profileModal');
+    const closeProfileBtn = document.getElementById('closeProfileBtn');
+    const profileAvatar = document.getElementById('profileAvatar');
+    const profileNameDisplay = document.getElementById('profileNameDisplay');
+    const profilePhoneDisplay = document.getElementById('profilePhoneDisplay');
+    const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+    const avatarGrid = document.getElementById('avatarGrid');
+    const qrCodeContainer = document.getElementById('qrCodeContainer');
+    const downloadQrBtn = document.getElementById('downloadQrBtn');
+    const editProfileNameInput = document.getElementById('editProfileNameInput');
+    const saveProfileNameBtn = document.getElementById('saveProfileNameBtn');
+    const profileFeedback = document.getElementById('profileFeedback');
 
     const currentUserNameEl = document.getElementById('currentUserName');
     const currentUserAvatarEl = document.getElementById('currentUserAvatar');
@@ -948,6 +1301,9 @@
     const submitInviteBtn = document.getElementById('submitInviteBtn');
     const invitePhoneInput = document.getElementById('invitePhoneInput');
     const inviteFeedback = document.getElementById('inviteFeedback');
+    const toggleScannerBtn = document.getElementById('toggleScannerBtn');
+    const scanBtnLabel = document.getElementById('scanBtnLabel');
+    const scannerContainer = document.getElementById('scannerContainer');
 
     const editModal = document.getElementById('editModal');
     const editMessageInput = document.getElementById('editMessageInput');
@@ -955,6 +1311,7 @@
     const saveEditBtn = document.getElementById('saveEditBtn');
 
     let currentUser = null;
+    let currentUserProfile = { name: 'User', phone: '', avatar: '' };
     let isDemoMode = false;
     let friendsCache = {};
     let unreadCounts = {};
@@ -966,15 +1323,17 @@
     let activeTypingRef = null;
     let typingTimeout = null;
     let editingMsgId = null;
+    let html5QrScanner = null;
+    let isScanning = false;
 
     const demoMessages = {
       demo_alex: [
-        { id: 'm1', sender: 'demo_alex', text: 'Hey! Check the new 12h time & read ticks.', timestamp: Date.now() - 180000, edited: false, seen: true }
+        { id: 'm1', sender: 'demo_alex', text: 'Hey! Try selecting an SVG icon in your Profile or scanning a QR code.', timestamp: Date.now() - 180000, edited: false, seen: true }
       ]
     };
 
-    function showFeedback(el, msg) {
-      el.className = 'feedback-banner error';
+    function showFeedback(el, msg, type = 'error') {
+      el.className = `feedback-banner ${type}`;
       el.textContent = msg;
     }
 
@@ -995,6 +1354,161 @@
     tabLogin.addEventListener('click', () => switchTab('login'));
     tabSignup.addEventListener('click', () => switchTab('signup'));
 
+    /* RENDER AVATAR PICKER IN PROFILE MODAL */
+    function renderAvatarPicker() {
+      avatarGrid.innerHTML = '';
+      Object.entries(PROFILE_AVATARS).forEach(([key, item]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `avatar-option ${currentUserProfile.avatar === key ? 'selected' : ''}`;
+        btn.style.background = item.bg;
+        btn.title = `Select ${key} icon`;
+        btn.innerHTML = item.svg;
+        btn.addEventListener('click', async () => {
+          currentUserProfile.avatar = key;
+          updateMyAvatarUI();
+          renderAvatarPicker();
+          if (!isDemoMode && currentUser) {
+            await update(ref(db, `users/${currentUser.uid}`), { avatar: key });
+          }
+          showFeedback(profileFeedback, 'Profile icon updated!', 'success');
+        });
+        avatarGrid.appendChild(btn);
+      });
+    }
+
+    function updateMyAvatarUI() {
+      const key = currentUserProfile.avatar;
+      const name = currentUserProfile.name || 'User';
+      currentUserAvatarEl.style.background = getAvatarBg(key, currentUser?.uid || 'user');
+      currentUserAvatarEl.innerHTML = getAvatarInner(key, name);
+
+      profileAvatar.style.background = getAvatarBg(key, currentUser?.uid || 'user');
+      profileAvatar.innerHTML = `${getAvatarInner(key, name)}<span class="online-ring" style="width:16px; height:16px;"></span>`;
+    }
+
+    function openProfileModal() {
+      clearFeedback(profileFeedback);
+      const name = currentUserProfile.name || 'User';
+      const phone = currentUserProfile.phone || 'Not set';
+
+      updateMyAvatarUI();
+      renderAvatarPicker();
+      profileNameDisplay.textContent = name;
+      profilePhoneDisplay.textContent = phone;
+      editProfileNameInput.value = name;
+
+      qrCodeContainer.innerHTML = '';
+      if (phone && phone !== 'Not set' && typeof QRCode !== 'undefined') {
+        new QRCode(qrCodeContainer, {
+          text: phone,
+          width: 140,
+          height: 140,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } else {
+        qrCodeContainer.innerHTML = `<span style="font-size:0.8rem; color:#64748b;">No phone number</span>`;
+      }
+
+      profileModal.classList.remove('hidden');
+    }
+
+    openProfileBtn.addEventListener('click', openProfileModal);
+    closeProfileBtn.addEventListener('click', () => profileModal.classList.add('hidden'));
+    profileModal.addEventListener('click', (e) => {
+      if (e.target === profileModal) profileModal.classList.add('hidden');
+    });
+
+    copyPhoneBtn.addEventListener('click', async () => {
+      const phone = currentUserProfile.phone;
+      if (!phone) return;
+      try {
+        await navigator.clipboard.writeText(phone);
+        copyPhoneBtn.textContent = 'Copied!';
+        setTimeout(() => (copyPhoneBtn.textContent = 'Copy'), 1600);
+      } catch (_) {}
+    });
+
+    downloadQrBtn.addEventListener('click', () => {
+      const img = qrCodeContainer.querySelector('img');
+      const canvas = qrCodeContainer.querySelector('canvas');
+      let dataUrl = '';
+      if (img && img.src) dataUrl = img.src;
+      else if (canvas) dataUrl = canvas.toDataURL('image/png');
+      if (!dataUrl) return;
+
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `chatting-qr-${currentUserProfile.phone || 'profile'}.png`;
+      a.click();
+    });
+
+    saveProfileNameBtn.addEventListener('click', async () => {
+      clearFeedback(profileFeedback);
+      const newName = editProfileNameInput.value.trim();
+      if (newName.length < 1 || newName.length > 80) {
+        return showFeedback(profileFeedback, 'Name must be between 1 and 80 characters.', 'error');
+      }
+      if (!isDemoMode && currentUser) {
+        await update(ref(db, `users/${currentUser.uid}`), { name: newName });
+      }
+      currentUserProfile.name = newName;
+      currentUserNameEl.textContent = newName;
+      profileNameDisplay.textContent = newName;
+      updateMyAvatarUI();
+      showFeedback(profileFeedback, 'Display name updated successfully!', 'success');
+    });
+
+    /* CAMERA QR SCANNER LOGIC */
+    async function stopQrScanner() {
+      if (html5QrScanner && isScanning) {
+        try {
+          await html5QrScanner.stop();
+          await html5QrScanner.clear();
+        } catch (_) {}
+      }
+      isScanning = false;
+      scannerContainer.classList.add('hidden');
+      scanBtnLabel.textContent = 'Scan QR';
+    }
+
+    toggleScannerBtn.addEventListener('click', async () => {
+      clearFeedback(inviteFeedback);
+      if (isScanning) {
+        await stopQrScanner();
+        return;
+      }
+      if (typeof Html5Qrcode === 'undefined') {
+        return showFeedback(inviteFeedback, 'QR scanner library failed to load.', 'error');
+      }
+
+      scannerContainer.classList.remove('hidden');
+      scanBtnLabel.textContent = 'Stop';
+      isScanning = true;
+
+      try {
+        html5QrScanner = new Html5Qrcode("qrReader");
+        await html5QrScanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          async (decodedText) => {
+            const cleanPhone = normalizePhone(decodedText);
+            if (cleanPhone.length >= 7) {
+              invitePhoneInput.value = cleanPhone;
+              await stopQrScanner();
+              showFeedback(inviteFeedback, `QR scanned: ${cleanPhone}. Tap "Add Friend" to invite.`, 'success');
+            }
+          },
+          () => {}
+        );
+      } catch (err) {
+        await stopQrScanner();
+        showFeedback(inviteFeedback, 'Camera permission denied or no camera found.', 'error');
+      }
+    });
+
     signupForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearFeedback(authFeedback);
@@ -1013,7 +1527,7 @@
       try {
         const cred = await createUserWithEmailAndPassword(auth, phoneToEmail(phone), password);
         const uid = cred.user.uid;
-        await set(ref(db, `users/${uid}`), { name, phone, status: 'online', lastSeen: Date.now() });
+        await set(ref(db, `users/${uid}`), { name, phone, avatar: 'user', status: 'online', lastSeen: Date.now() });
         await set(ref(db, `phoneIndex/${phone}`), uid);
       } catch (err) {
         if (err.code === 'auth/email-already-in-use') {
@@ -1055,9 +1569,10 @@
     function enableDemoSession(name, phone) {
       isDemoMode = true;
       currentUser = { uid: 'demo_user', name, phone };
+      currentUserProfile = { name, phone, avatar: 'crown' };
       friendsCache = {
-        demo_alex: { name: 'Alex Morgan', phone: '01711112222', status: 'online', lastSeen: Date.now() },
-        demo_sara: { name: 'Sara Lin', phone: '01833334444', status: 'offline', lastSeen: Date.now() - 3600000 }
+        demo_alex: { name: 'Alex Morgan', phone: '01711112222', avatar: 'rocket', status: 'online', lastSeen: Date.now() },
+        demo_sara: { name: 'Sara Lin', phone: '01833334444', avatar: 'star', status: 'offline', lastSeen: Date.now() - 3600000 }
       };
       unreadCounts = { demo_alex: 1 };
       demoRibbon.classList.remove('hidden');
@@ -1071,11 +1586,12 @@
       sidebarEl.classList.remove('mobile-hidden');
       chatPanelEl.classList.add('mobile-hidden');
       currentUserNameEl.textContent = name;
-      currentUserAvatarEl.textContent = getInitials(name);
+      updateMyAvatarUI();
     }
 
     logoutBtn.addEventListener('click', async () => {
       await clearMyTyping();
+      await stopQrScanner();
       if (isDemoMode) {
         isDemoMode = false; currentUser = null; activeFriendUid = null;
         appScreen.classList.add('hidden'); authScreen.classList.remove('hidden');
@@ -1093,12 +1609,20 @@
         currentUser = user;
         const userRef = ref(db, `users/${user.uid}`);
         let name = 'User';
+        let phone = user.email ? user.email.split('@')[0] : '';
+        let avatar = 'user';
         try {
           const snap = await get(userRef);
-          if (snap.exists()) name = snap.val().name;
+          if (snap.exists()) {
+            const val = snap.val();
+            name = val.name || name;
+            phone = val.phone || phone;
+            avatar = val.avatar || avatar;
+          }
           await update(userRef, { status: 'online', lastSeen: Date.now() });
           onDisconnect(userRef).update({ status: 'offline', lastSeen: Date.now() });
         } catch (_) {}
+        currentUserProfile = { name, phone, avatar };
         enterWorkspace(name);
         subscribeFriends();
       } else {
@@ -1164,8 +1688,8 @@
         card.className = `friend-card ${activeFriendUid === fid ? 'active' : ''} ${unread > 0 ? 'unread-card' : ''}`;
         card.innerHTML = `
           <div class="friend-left">
-            <div class="avatar" style="background:${getAvatarGradient(fid)}">
-              ${escapeHtml(getInitials(data.name))}
+            <div class="avatar" style="background:${getAvatarBg(data.avatar, fid)}">
+              ${getAvatarInner(data.avatar, data.name)}
               ${isOnline ? '<span class="online-ring" aria-label="Online"></span>' : ''}
             </div>
             <div class="friend-meta">
@@ -1218,16 +1742,20 @@
       inviteModal.classList.remove('hidden');
       invitePhoneInput.focus();
     });
-    closeInviteBtn.addEventListener('click', () => inviteModal.classList.add('hidden'));
+    closeInviteBtn.addEventListener('click', async () => {
+      await stopQrScanner();
+      inviteModal.classList.add('hidden');
+    });
 
     submitInviteBtn.addEventListener('click', async () => {
       clearFeedback(inviteFeedback);
       const phone = normalizePhone(invitePhoneInput.value.trim());
       if (!phone) return showFeedback(inviteFeedback, 'Please enter a registered phone number.');
 
+      await stopQrScanner();
       if (isDemoMode) {
         const demoId = `demo_${phone}`;
-        friendsCache[demoId] = { name: `User ${phone.slice(-4)}`, phone, status: 'online', lastSeen: Date.now() };
+        friendsCache[demoId] = { name: `User ${phone.slice(-4)}`, phone, avatar: 'bolt', status: 'online', lastSeen: Date.now() };
         renderFriends();
         inviteModal.classList.add('hidden');
         return;
@@ -1280,8 +1808,8 @@
       headerTypingLabel.classList.add('hidden');
 
       activeFriendNameEl.textContent = data.name;
-      activeFriendAvatarEl.textContent = getInitials(data.name);
-      activeFriendAvatarEl.style.background = getAvatarGradient(fid);
+      activeFriendAvatarEl.style.background = getAvatarBg(data.avatar, fid);
+      activeFriendAvatarEl.innerHTML = getAvatarInner(data.avatar, data.name);
       updatePresenceUI(data);
 
       if (activeStatusRef) off(activeStatusRef);
@@ -1300,6 +1828,9 @@
         if (!snap.exists()) return;
         const latest = snap.val();
         friendsCache[fid] = latest;
+        activeFriendNameEl.textContent = latest.name;
+        activeFriendAvatarEl.style.background = getAvatarBg(latest.avatar, fid);
+        activeFriendAvatarEl.innerHTML = getAvatarInner(latest.avatar, latest.name);
         updatePresenceUI(latest);
         renderFriends();
       });
